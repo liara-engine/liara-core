@@ -14,6 +14,10 @@ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/.release-please-manifest.json" RELEASE_PL
 string(JSON PROJECT_VERSION GET ${RELEASE_PLEASE_MANIFEST} ".")
 message(STATUS "LiaraCore version: ${PROJECT_VERSION}")
 
+# project(VERSION) takes numbers alone. The suffix of a pre-release, `-alpha.N`, is kept for the version string.
+set(LIARA_CORE_FULL_VERSION "${PROJECT_VERSION}")
+string(REGEX REPLACE "-.*$" "" PROJECT_VERSION "${PROJECT_VERSION}")
+
 project(LiaraCore
         VERSION ${PROJECT_VERSION}
         DESCRIPTION "Liara Engine core"
