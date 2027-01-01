@@ -36,7 +36,7 @@ It also never creates, loads or references another module. Pairing it with a ren
 
 A placeholder. The core can be created, ticked, told which mesh to draw, asked for a render packet, and destroyed, which is enough to prove module composition works end to end. None of the subsystems above is written: `src/` holds one file, and `vcpkg.json` declares no runtime dependency at all.
 
-The packet it builds is v0.1's experimental one: a single view on the window, cleared to dark blue, which draws one mesh once the host has named it through `liara_core_draw_mesh()`. That entry point is experimental too. It stands in for what v0.2 turns into creating an entity with a mesh component, and it goes with the packet in ABI 2.0.0. Nothing simulates, so a tick only rebuilds the packet.
+The packet it builds is v0.1's experimental one: a single view on the window, cleared to dark blue, which draws one mesh once the host has named it through `liara_core_draw_mesh()`. That entry point is experimental too. It stands in for what v0.2 turns into creating an entity with a mesh component, and it goes with the packet in ABI 0.4.0. Nothing simulates, so a tick only rebuilds the packet.
 
 The ECS and the maths types arrive with v0.2, and the [roadmap](https://liara-engine.liara-engine-documentation.workers.dev/liara/latest/guides/roadmap/v0-2/) says what that milestone contains.
 
